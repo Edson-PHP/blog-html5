@@ -1,0 +1,133 @@
+:root {
+  --bg: #ffffff;
+  --text: #111827;
+  --accent: #0b5fff;
+  --muted: #6b7280;
+  --container: 1100px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* skip link */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  background: #000;
+  color: #fff;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  z-index: 999;
+  transform: translateY(-120%);
+  transition: transform 0.18s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid #fff;
+}
+
+.site-header {
+  border-bottom: 1px solid #e6e9ee;
+  padding: 1rem 0;
+  background: linear-gradient(180deg, rgba(11, 95, 255, 0.04), transparent);
+}
+.lead {
+  color: var(--muted);
+}
+.toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.toc a {
+  background: #fff;
+  border: 1px solid #e6e9ee;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.tag-section {
+  padding: 2rem 0;
+  border-bottom: 1px dashed #eef2ff;
+}
+.tag-section h2 {
+  margin-top: 0;
+}
+.example {
+  background: #0f1724;
+  color: #e6eef8;
+  padding: 0.5rem;
+  border-radius: 6px;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono",
+    monospace;
+}
+
+.media-wrapper {
+  margin: 0.5rem 0;
+}
+
+.site-footer {
+  background: #f8fafc;
+  padding: 2rem 0;
+  margin-top: 2rem;
+  border-top: 1px solid #e6e9ee;
+}
+.footer-links,
+.external-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.footer-links a,
+.external-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+.credit {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+@media (max-width: 720px) {
+  .toc ul {
+    flex-direction: column;
+  }
+}

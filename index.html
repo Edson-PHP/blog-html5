@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blog: Tags HTML5 — Semântica & Acessibilidade</title>
+    <meta name="description"
+        content="Explicação e exemplos das principais tags HTML5 com foco em semântica e acessibilidade." />
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Voltar ao topo</a>
+
+    <header class="site-header" role="banner">
+        <div class="container">
+            <h1 id="top">Blog: Tags HTML5</h1>
+            <p class="lead">Entenda o propósito e uso semântico das principais tags do HTML5.</p>
+
+            <nav aria-label="Índice de seções" class="toc" id="toc">
+                <h2 class="visually-hidden">Índice</h2>
+                <ul>
+                    <li><a href="#tag-header">header</a></li>
+                    <li><a href="#tag-main">main</a></li>
+                    <li><a href="#tag-aside">aside</a></li>
+                    <li><a href="#tag-footer">footer</a></li>
+                    <li><a href="#tag-p">p</a></li>
+                    <li><a href="#tag-figure">figure & figcaption</a></li>
+                    <li><a href="#tag-video">video & track</a></li>
+                    <li><a href="#tag-embed">embed</a></li>
+                    <li><a href="#tag-progress">progress</a></li>
+                    <li><a href="#tag-meter">meter</a></li>
+                    <li><a href="#tag-details">details & summary</a></li>
+                    <li><a href="#tag-pre">pre & code</a></li>
+                    <li><a href="#tag-picture">picture & source</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container" role="main" aria-labelledby="top">
+
+        <section id="tag-header" class="tag-section" tabindex="-1">
+            <h2>&lt;header&gt;</h2>
+            <p>Define o cabeçalho de uma página ou seção. Costuma conter logotipo, título e navegação principal.</p>
+            <pre class="example">&lt;header&gt;Cabeçalho da página&lt;/header&gt;</pre>
+        </section>
+
+        <section id="tag-main" class="tag-section" tabindex="-1">
+            <h2>&lt;main&gt;</h2>
+            <p>Representa o conteúdo principal da página, exclusivo e central ao propósito do documento.</p>
+            <pre class="example">&lt;main&gt;Conteúdo principal&lt;/main&gt;</pre>
+        </section>
+
+        <aside id="tag-aside" class="tag-section" tabindex="-1">
+            <h2>&lt;aside&gt;</h2>
+            <p>Usado para conteúdos complementares, como links relacionados, propagandas ou notas laterais.</p>
+            <pre class="example">&lt;aside&gt;Conteúdo complementar&lt;/aside&gt;</pre>
+        </aside>
+
+        <section id="tag-footer" class="tag-section" tabindex="-1">
+            <h2>&lt;footer&gt;</h2>
+            <p>Define o rodapé da página ou de uma seção, contendo informações adicionais, direitos autorais e links
+                úteis.</p>
+            <pre class="example">&lt;footer&gt;Rodapé da página&lt;/footer&gt;</pre>
+        </section>
+
+        <section id="tag-p" class="tag-section" tabindex="-1">
+            <h2>&lt;p&gt; e &lt;small&gt;</h2>
+            <p><code>&lt;p&gt;</code> é um parágrafo de texto. <code>&lt;small&gt;</code> reduz a importância visual de
+                um conteúdo.</p>
+            <p>Exemplo: Este é um texto normal e <small>este é um texto pequeno.</small></p>
+            <pre class="example">&lt;p&gt;Texto normal e &lt;small&gt;texto menor&lt;/small&gt;&lt;/p&gt;</pre>
+        </section>
+
+        <section id="tag-figure" class="tag-section" tabindex="-1">
+            <h2>&lt;figure&gt; e &lt;figcaption&gt;</h2>
+            <p>
+                A tag <code>&lt;figure&gt;</code> agrupa elementos de mídia (imagens, gráficos, vídeos ou códigos) que
+                possuem significado próprio, como uma figura ilustrativa, gráfico ou diagrama.<br>
+                A tag <code>&lt;figcaption&gt;</code> fornece uma legenda descritiva, explicando o conteúdo da
+                figura.<br><br>
+                ✅ <strong>Boas práticas:</strong>
+                - Cada <code>&lt;figure&gt;</code> deve ter no máximo uma <code>&lt;figcaption&gt;</code>.
+                - O <code>&lt;figcaption&gt;</code> pode aparecer antes ou depois do conteúdo da figura.
+                - Permite melhor leitura por leitores de tela e contexto semântico.
+            </p>
+        </section>
+
+        <section id="tag-video" class="tag-section" tabindex="-1">
+            <h2>&lt;video&gt; e &lt;track&gt;</h2>
+            <p>O elemento <code>&lt;video&gt;</code> insere vídeos nativos, e <code>&lt;track&gt;</code> adiciona
+                legendas ou descrições (arquivos VTT).</p>
+            <video controls preload="metadata" width="640" height="360">
+                <source src="exemplo-video.mp4" type="video/mp4">
+                <track src="captions_pt.vtt" kind="captions" srclang="pt-BR" label="Português" default>
+                Seu navegador não suporta vídeo.
+            </video>
+            <pre class="example">
+&lt;video controls&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+  &lt;track src="legenda.vtt" kind="captions" srclang="pt-BR" label="Português"&gt;
+&lt;/video&gt;
+      </pre>
+        </section>
+
+        <section id="tag-embed" class="tag-section" tabindex="-1">
+            <h2>&lt;embed&gt;</h2>
+            <p>Permite incorporar conteúdo externo (PDF, SVG, Flash, etc.). Para sites, prefira
+                <code>&lt;iframe&gt;</code>.
+            </p>
+            <pre class="example">&lt;embed src="arquivo.pdf" type="application/pdf"&gt;</pre>
+        </section>
+
+        <section id="tag-progress" class="tag-section" tabindex="-1">
+            <h2>&lt;progress&gt; e &lt;meter&gt;</h2>
+            <p><code>&lt;progress&gt;</code> indica progresso de uma tarefa; <code>&lt;meter&gt;</code> exibe valores
+                dentro de uma faixa conhecida.</p>
+            <progress value="60" max="100">60%</progress>
+            <meter value="0.7">70%</meter>
+            <pre class="example">
+&lt;progress value="60" max="100"&gt;&lt;/progress&gt;
+&lt;meter value="0.7"&gt;70%&lt;/meter&gt;
+      </pre>
+        </section>
+
+        <section id="tag-details" class="tag-section" tabindex="-1">
+            <h2>&lt;details&gt; e &lt;summary&gt;</h2>
+            <p>Permite mostrar/ocultar conteúdo interativo sem JavaScript. Ideal para FAQs ou blocos opcionais.</p>
+            <details>
+                <summary>Exemplo de bloco expansível</summary>
+                <p>Conteúdo revelado ao clicar no sumário.</p>
+            </details>
+            <pre class="example">
+&lt;details&gt;
+  &lt;summary&gt;Mais informações&lt;/summary&gt;
+  &lt;p&gt;Conteúdo oculto&lt;/p&gt;
+&lt;/details&gt;
+      </pre>
+        </section>
+
+        <section id="tag-pre" class="tag-section" tabindex="-1">
+            <h2>&lt;pre&gt; e &lt;code&gt;</h2>
+            <p><code>&lt;pre&gt;</code> mantém a formatação original e <code>&lt;code&gt;</code> representa código
+                fonte.</p>
+            <pre><code>&lt;h1&gt;Olá Mundo&lt;/h1&gt;</code></pre>
+            <pre class="example">
+&lt;pre&gt;
+  &lt;code&gt;console.log("Exemplo");&lt;/code&gt;
+&lt;/pre&gt;
+      </pre>
+        </section>
+
+        <section id="tag-picture" class="tag-section" tabindex="-1">
+            <h2>&lt;picture&gt; e &lt;source&gt;</h2>
+            <p>Fornece imagens responsivas com diferentes resoluções e formatos, conforme o dispositivo.</p>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <h3>Referências Oficiais — W3C</h3>
+            <ul class="external-links">
+                <li><a href="https://www.w3.org/TR/html52/sections.html#the-header-element" target="_blank"
+                        rel="noopener noreferrer">&lt;header&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/grouping-content.html#the-main-element" target="_blank"
+                        rel="noopener noreferrer">&lt;main&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/sections.html#the-aside-element" target="_blank"
+                        rel="noopener noreferrer">&lt;aside&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/sections.html#the-footer-element" target="_blank"
+                        rel="noopener noreferrer">&lt;footer&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/grouping-content.html#the-p-element" target="_blank"
+                        rel="noopener noreferrer">&lt;p&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/grouping-content.html#the-figure-element" target="_blank"
+                        rel="noopener noreferrer">&lt;figure&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/grouping-content.html#the-figcaption-element" target="_blank"
+                        rel="noopener noreferrer">&lt;figcaption&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/semantics-embedded-content.html#the-video-element"
+                        target="_blank" rel="noopener noreferrer">&lt;video&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/semantics-embedded-content.html#the-track-element"
+                        target="_blank" rel="noopener noreferrer">&lt;track&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/semantics-embedded-content.html#the-embed-element"
+                        target="_blank" rel="noopener noreferrer">&lt;embed&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/forms.html#the-progress-element" target="_blank"
+                        rel="noopener noreferrer">&lt;progress&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/forms.html#the-meter-element" target="_blank"
+                        rel="noopener noreferrer">&lt;meter&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/interactive-elements.html#the-details-element" target="_blank"
+                        rel="noopener noreferrer">&lt;details&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/interactive-elements.html#the-summary-element" target="_blank"
+                        rel="noopener noreferrer">&lt;summary&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/grouping-content.html#the-pre-element" target="_blank"
+                        rel="noopener noreferrer">&lt;pre&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/textlevel-semantics.html#the-code-element" target="_blank"
+                        rel="noopener noreferrer">&lt;code&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/semantics-embedded-content.html#the-picture-element"
+                        target="_blank" rel="noopener noreferrer">&lt;picture&gt;</a></li>
+                <li><a href="https://www.w3.org/TR/html52/semantics-embedded-content.html#the-source-element"
+                        target="_blank" rel="noopener noreferrer">&lt;source&gt;</a></li>
+            </ul>
+            <p class="credit">© 2025 — Blog HTML5 Educativo | Foco em Semântica e Acessibilidade</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js" defer></script>
+</body>
+
+</html>
